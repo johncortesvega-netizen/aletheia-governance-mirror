@@ -16,6 +16,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
+from skeleton_motor import check
 
 from core.boundary import render_boundary_statement
 from core.privacy_panel import render_privacy_panel
@@ -2543,6 +2544,9 @@ def render_chat_judgment(judgment: dict, source: str, report: dict, sim: dict | 
 
     st.write(sanitize_public_message(judgment.get("summary", "")))
 
+    skeleton = check(st.session_state.get("audit_chat_query", ""))
+    if skeleton.get("flag"):
+        st.warning(skeleton["flag"])
     cols = st.columns(3)
     cols[0].metric("Integrity", f"{report['integrity']:.3f}")
     cols[1].metric("Friction", f"{report['friction']:.3f}")
