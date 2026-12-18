@@ -2544,7 +2544,7 @@ def render_chat_judgment(judgment: dict, source: str, report: dict, sim: dict | 
 
     st.write(sanitize_public_message(judgment.get("summary", "")))
 
-    skeleton = check(st.session_state.get("audit_chat_query", ""))
+    skeleton = check((st.session_state.get("chat_audit_history") or [{}])[0].get("query", ""))  # latest["query"]: exact checked text (audit_analysis_query/text_value), not the raw input widget
     if skeleton.get("flag"):
         st.warning(skeleton["flag"])
     cols = st.columns(3)
