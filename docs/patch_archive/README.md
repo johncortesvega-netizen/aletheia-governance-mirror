@@ -23,3 +23,5 @@ Older patch records belong here so the patch chain remains inspectable without c
 ## Boundary
 
 The archive is documentation/history only. It is not runtime code, not a release gate, and not an authority layer.
+
+Only the latest/current patch manifest and recovery note stay visible at the repository root. The audit trail is archived, indexed, and preserved here; the archive helper supports `--current-patch` for the current patch number.
