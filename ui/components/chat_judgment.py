@@ -18,6 +18,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from skeleton_motor import check as skeleton_check
+from core.protocol_scanner import source_conformance_hits
+from ui.components.tree_visuals import render_pulse_tree
 from core.parser import parse_scenario_llm, decouple_actor
 from core.simulation import simulate
 from core.scoring import full_report
@@ -805,10 +807,18 @@ def render_audit_module_integrity_panel(*, expanded: bool = False):
         "source_conformance_hits",
         "render_pulse_tree",
     ]
+    # llm_governance_judgment lives in audit_witness, which imports
+    # local_governance_judgment from this module, so import it
+    # lazily here to avoid a circular import.
+    from ui.components.audit_witness import llm_governance_judgment
+
+    available_symbols = dict(globals())
+    available_symbols["llm_governance_judgment"] = llm_governance_judgment
+
     module_rows = []
     missing_symbols = []
     for name in required_symbols:
-        obj = globals().get(name)
+        obj = available_symbols.get(name)
         ok = callable(obj)
         module_rows.append({"Module / function": name, "Status": "PASS" if ok else "MISSING"})
         if not ok:

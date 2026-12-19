@@ -132,6 +132,7 @@ from ui.components.audit_witness import (
     local_governance_judgment,
     render_visual_source_card,
     run_audit,
+    stress_label_for_phrase,
 )
 
 from ui.components.world_lens_display import (
