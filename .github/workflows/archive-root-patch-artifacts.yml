@@ -1,0 +1,48 @@
+name: Archive root patch artifacts
+
+# Manual only. Moves numbered root patch artifacts into the existing
+# docs/patch_archive/ folders and refreshes the inventory counts.
+# PATCH_STATUS.md and other living root documents stay at the root.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move root patch artifacts into docs/patch_archive
+        run: |
+          set -euo pipefail
+          mkdir -p docs/patch_archive/manifests docs/patch_archive/recovery_notes docs/patch_archive/delete_lists
+          shopt -s nullglob
+          for f in PATCH_*_MANIFEST.txt; do git mv "$f" docs/patch_archive/manifests/; done
+          for f in PATCH_*_RECOVERY_NOTE.md; do git mv "$f" docs/patch_archive/recovery_notes/; done
+          for f in PATCH_*_DELETE_LIST.txt; do git mv "$f" docs/patch_archive/delete_lists/; done
+          python3 - <<'PY'
+          import pathlib
+          import re
+          readme = pathlib.Path('docs/patch_archive/README.md')
+          text = readme.read_text()
+          for label in ('manifests', 'recovery_notes', 'delete_lists'):
+              folder = pathlib.Path('docs/patch_archive', label)
+              count = sum(1 for p in folder.iterdir() if p.is_file())
+              pattern = r'(`docs/patch_archive/' + label + r'/` \| )\d+'
+              text = re.sub(pattern, r'\g<1>' + str(count), text)
+          readme.write_text(text)
+          PY
+          git add docs/patch_archive/README.md
+          git status --short
+      - name: Commit and push if anything moved
+        run: |
+          if git diff --cached --quiet; then
+            echo 'No root patch artifacts to archive.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive root patch artifacts under docs/patch_archive'
+          git push
