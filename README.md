@@ -1,51 +1,24 @@
-# ALETHEIA — Governance Mirror v1.0
+# ALETHEIA - Governance Mirror v1.0
 
-## ALETHEIA in 60 seconds
-
-**ALETHEIA is a free, open-source governance-risk mirror.** It is a mirror, not a throne. It surfaces governance-risk signals for human review — nothing more.
-
-ALETHEIA helps reviewers inspect proposals, policies, systems, doctrines, AI artifacts, receipts, and public-data patterns for signals such as capture pressure, weak appeal paths, evidence gaps, consent pressure, service misalignment, hidden influence, authority overreach, false certainty, and missing safeguards.
-
-Many systems can appear governed, compliant, neutral, democratic, benevolent, or technically sophisticated while still moving power out of reach. ALETHEIA does not answer that problem with more command. It answers with a restrained mirror: make pressure visible, name missing safeguards, and return the reading to human judgment.
+**A free, open-source governance-risk mirror.** It surfaces capture pressure, weak appeal paths, evidence gaps, consent pressure, authority overreach, false certainty, and missing safeguards for human review. It is a mirror, not a throne: it does not accuse, certify, approve, reject, or decide.
 
 > **ALETHEIA reflects. Humans review. Power stays accountable.**
 
----
+## Five-minute path
 
-## Public doorway: why this project exists
+1. Open the [hosted demo](https://aletheialive.streamlit.app/) or run it locally: `pip install -r requirements.txt`, then `python -m streamlit run app.py`.
+2. In **Mirror Check**, press an example button - **Clean lie**, **Language trick**, or **Conflict example** - or paste one bounded governance statement. Press **Review idea**.
+3. Open **Semantic pressure signals** and inspect the pressure codes and repair questions.
+4. Run one **Stress Test** scenario and compare the main reading with the semantic layer.
+5. Open **Evidence Lab** for claims that need sources, safeguards, appeal routes, or review routes. Use **World Lens** only as contextual public-data support, not as a ranking or mandate. Receipt Reader lives under **Why ALETHEIA - Support utilities**.
 
-ALETHEIA is built for situations where governance language looks compliant, neutral, democratic, benevolent, or technically sophisticated while still moving power away from review. Its job is not to accuse, certify, approve, reject, or decide. Its job is to surface pressure patterns that deserve human inspection.
+Do not start with the patch archive or internal history. First test whether the mirror helps you ask better questions about one bounded claim, proposal, system, or decision.
 
-Use ALETHEIA when you need a structured review aid for:
+## When to use it
 
-- policy or institutional text that may hide authority drift;
-- AI governance claims that sound strong but lack mechanisms;
-- emergency-power proposals with weak appeal, expiry, or oversight;
-- identity, biometric, welfare, service-access, or procurement designs;
-- DAO, platform, or organizational proposals where capture risk may be subtle;
-- local witness receipts that need a readable audit trail.
-
-The public posture is simple:
-
-> **ALETHEIA reflects. Humans review. Power stays accountable.**
-
-It stands apart from automated judge systems by refusing to convert analysis into command. A strong ALETHEIA output is not a verdict; it is a clearer question for accountable human review.
-
----
-
-## Five-minute reviewer path
-
-For a first public review, do not begin with the full patch archive. Use this path:
-
-1. Run the app locally or open the hosted demo.
-2. Paste one governance statement into **Mirror Check**.
-3. Open **Semantic pressure signals** and inspect the pressure codes.
-4. Run one scenario in **Stress Test** and compare the main reading with the semantic layer.
-5. Open **Evidence Lab** to see which claims still need sources, safeguards, appeal, or review routes.
-6. Open **World Lens** only as contextual public-data support; do not read it as a country ranking or mandate system.
-7. Use **Receipt Reader** only as a support utility for reading existing ALETHEIA receipts. It is available under **Why ALETHEIA → Support utilities → Receipt Reader — Standard View**.
-
-The quickest way to understand ALETHEIA is to test whether it keeps returning authority to humans even when the language becomes dramatic, moral, technical, institutional, or urgent.
+- A public-facing claim, AI assistant, service, or community policy sounds neutral, safe, scientific, democratic, or benevolent.
+- A system, document, or decision could affect people while limiting appeal, correction, exit, consent, or public explanation.
+- You need repair questions and evidence gaps, not a verdict: what would make this more inspectable, reversible, and humanly accountable?
 
 ---
 
