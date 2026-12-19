@@ -11,8 +11,8 @@ This directory preserves ALETHEIA patch artifacts without keeping every patch fi
 
 ## Current archive inventory
 
-- Manifests archived: 301
-- Recovery notes archived: 339
+- Manifests archived: 300
+- Recovery notes archived: 338
 - Delete lists archived: 86
 
 ## Root policy
