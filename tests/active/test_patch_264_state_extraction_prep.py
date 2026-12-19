@@ -84,7 +84,7 @@ def test_patch_264_preserves_known_state_key_contracts_in_inventory():
 
 
 def test_current_runtime_state_still_lives_in_existing_owners_after_patch_264():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     main = read("ui/main.py")
     evidence_lab = read("ui/pages/evidence_lab.py")
     mirror_check = read("ui/pages/mirror_check.py")

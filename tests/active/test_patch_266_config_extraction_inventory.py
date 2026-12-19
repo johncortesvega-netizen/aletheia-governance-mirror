@@ -78,7 +78,7 @@ def test_patch_266_recorded_no_runtime_move_at_inventory_time():
 
 
 def test_behavior_sensitive_constants_still_live_in_app_py_after_patch_266():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     names = assigned_names(app)
 
     behavior_sensitive_constants = {

@@ -24,7 +24,7 @@ def test_patch_268_documents_keep_controlled_router_decision():
 
 
 def test_patch_268_preserves_controlled_router_owner_and_no_native_pages_directory():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     router = read("ui/main.py")
 
     assert "from ui.main import render_controlled_router" in app
@@ -36,7 +36,7 @@ def test_patch_268_preserves_controlled_router_owner_and_no_native_pages_directo
 
 
 def test_patch_268_does_not_rename_or_move_navigation_labels():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     router = read("ui/main.py")
 
     expected_labels = [

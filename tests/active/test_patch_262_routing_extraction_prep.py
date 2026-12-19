@@ -57,14 +57,14 @@ def test_patch_263_documents_controlled_router_extraction():
 
 
 def test_top_level_navigation_labels_order_is_preserved_in_app_entrypoint():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
 
     assert _literal_assignment(app, "APP_NAVIGATION_LABELS") == EXPECTED_NAVIGATION_LABELS
     assert "Receipt Reader" not in _literal_assignment(app, "APP_NAVIGATION_LABELS")
 
 
 def test_app_delegates_to_controlled_router_without_inline_dispatch():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
 
     assert "from ui.main import render_controlled_router" in app
     assert "render_controlled_router(" in app

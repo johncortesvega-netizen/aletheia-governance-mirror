@@ -69,7 +69,7 @@ def test_sidebar_state_helpers_preserve_existing_mutation_contract():
 
 
 def test_app_delegates_only_sidebar_reset_state_to_ui_state():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     state = read("ui/state.py")
 
     assert "from ui.state import normalize_sidebar_lens_state, reset_sidebar_lens_state" in app

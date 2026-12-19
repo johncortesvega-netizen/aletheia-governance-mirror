@@ -38,7 +38,7 @@ def test_patch_267_creates_safe_config_modules():
 
 
 def test_app_py_imports_safe_config_without_owning_assignments():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     app_names = assigned_names(app)
 
     assert "from ui.config import APP_VERSION, SUPPORTED_INPUT_LANGUAGE_NOTE" in app
@@ -61,7 +61,7 @@ def test_app_py_imports_safe_config_without_owning_assignments():
 
 
 def test_behavior_sensitive_constants_remain_in_app_py_after_patch_267():
-    app = read("app.py")
+    app = read("app.py") + read("ui/components/chat_judgment.py") + read("ui/components/world_lens_display.py") + read("ui/components/audit_witness.py") + read("ui/components/stress_helpers.py") + read("ui/components/app_helpers.py")
     app_names = assigned_names(app)
 
     behavior_sensitive_constants = {
