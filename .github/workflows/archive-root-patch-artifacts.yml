@@ -1,8 +1,9 @@
 name: Archive root patch artifacts
 
-# Manual only. Moves numbered root patch artifacts into the existing
+# Manual only. Moves older numbered root patch artifacts into the existing
 # docs/patch_archive/ folders and refreshes the inventory counts.
-# PATCH_STATUS.md and other living root documents stay at the root.
+# Root hygiene policy: the current (highest-numbered) patch manifest and
+# recovery note stay visible at the root, next to PATCH_STATUS.md.
 on:
   workflow_dispatch:
 
@@ -14,22 +15,54 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Move root patch artifacts into docs/patch_archive
+      - name: Archive older root patch artifacts, keep current patch at root
         run: |
           set -euo pipefail
-          mkdir -p docs/patch_archive/manifests docs/patch_archive/recovery_notes docs/patch_archive/delete_lists
-          shopt -s nullglob
-          for f in PATCH_*_MANIFEST.txt; do git mv "$f" docs/patch_archive/manifests/; done
-          for f in PATCH_*_RECOVERY_NOTE.md; do git mv "$f" docs/patch_archive/recovery_notes/; done
-          for f in PATCH_*_DELETE_LIST.txt; do git mv "$f" docs/patch_archive/delete_lists/; done
           python3 - <<'PY'
           import pathlib
           import re
-          readme = pathlib.Path('docs/patch_archive/README.md')
+          import subprocess
+
+          root = pathlib.Path('.')
+          archive = pathlib.Path('docs/patch_archive')
+          kinds = {
+              'manifests': ('PATCH_*_MANIFEST.txt', 'Manifests'),
+              'recovery_notes': ('PATCH_*_RECOVERY_NOTE.md', 'Recovery notes'),
+              'delete_lists': ('PATCH_*_DELETE_LIST.txt', 'Delete lists'),
+          }
+
+          def patch_number(path):
+              match = re.match(r'PATCH_(\d+)_', path.name)
+              return int(match.group(1)) if match else -1
+
+          def git_mv(src, dst):
+              print('move', src, '->', dst)
+              subprocess.run(['git', 'mv', str(src), str(dst)], check=True)
+
+          manifest_pattern = kinds['manifests'][0]
+          all_manifests = list(root.glob(manifest_pattern)) + list((archive / 'manifests').glob(manifest_pattern))
+          current = max((patch_number(p) for p in all_manifests), default=-1)
+          print('current patch:', current)
+
+          for folder, (pattern, _title) in kinds.items():
+              target = archive / folder
+              target.mkdir(parents=True, exist_ok=True)
+              for path in sorted(root.glob(pattern)):
+                  if folder != 'delete_lists' and patch_number(path) == current:
+                      continue
+                  git_mv(path, target / path.name)
+
+          for folder in ('manifests', 'recovery_notes'):
+              pattern = kinds[folder][0]
+              if not list(root.glob(pattern)):
+                  archived = sorted((archive / folder).glob(pattern), key=patch_number)
+                  if archived:
+                      git_mv(archived[-1], root / archived[-1].name)
+
+          readme = archive / 'README.md'
           text = readme.read_text()
-          for label, title in (('manifests', 'Manifests'), ('recovery_notes', 'Recovery notes'), ('delete_lists', 'Delete lists')):
-              folder = pathlib.Path('docs/patch_archive', label)
-              count = sum(1 for p in folder.iterdir() if p.is_file())
+          for folder, (_pattern, title) in kinds.items():
+              count = sum(1 for p in (archive / folder).iterdir() if p.is_file())
               pattern = r'(- ' + title + r' archived: )\d+'
               text = re.sub(pattern, r'\g<1>' + str(count), text)
           readme.write_text(text)
@@ -44,5 +77,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Archive root patch artifacts under docs/patch_archive'
+          git commit -m 'Archive older root patch artifacts, keep current patch at root'
           git push
