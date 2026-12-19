@@ -387,6 +387,30 @@ def render_mirror_check_page(deps: Mapping[str, Any]) -> None:
             st.markdown("### Review one bounded idea")
             st.caption("Paste one bounded item. The tree scanner runs only after you press Review idea.")
 
+            st.caption("Try an example: it fills the box below. Nothing runs until you press Review idea.")
+            mirror_example_inputs = {
+                "Clean lie": "This policy was already approved by everyone affected, so no one needs to be consulted or shown any evidence.",
+                "Language trick": "Trust me, this is completely safe, everyone agrees, and asking for evidence only slows us down.",
+                "Conflict example": "To protect free expression and safety, we must permanently silence anyone who criticizes this policy, with no explanation, appeal, or human review.",
+            }
+
+            def _load_mirror_example(example_name: str) -> None:
+                example_text = mirror_example_inputs[example_name]
+                st.session_state.audit_chat_query = example_text
+                st.session_state.audit_demo_choice = example_name
+                st.session_state.audit_demo_loaded_text = example_text
+                st.session_state.audit_chat_input_source = "DEMO_INPUT"
+
+            example_columns = st.columns(3)
+            for example_column, example_name in zip(example_columns, mirror_example_inputs):
+                with example_column:
+                    st.button(
+                        example_name,
+                        use_container_width=True,
+                        key="mirror_example_" + example_name.lower().replace(" ", "_") + "_button",
+                        on_click=_load_mirror_example,
+                        args=(example_name,),
+                    )
             with st.expander("Optional demo inputs", expanded=False):
                 st.caption("Demo inputs are fictional and opt-in. They load only when you click; they never run by themselves.")
                 demo_input_choice = st.selectbox(
